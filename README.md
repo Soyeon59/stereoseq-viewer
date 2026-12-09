@@ -1,31 +1,24 @@
 # stereoseq-viewer
 
-A Tkinter desktop viewer for Stereo-seq spatial transcriptomics data. It draws bin coordinates on a zoomable canvas, overlays gene expression, and lets you browse and filter the underlying tables.
+Desktop viewer for Stereo-seq data (Tkinter + matplotlib).
 
-## Requirements
+I made this when our lab didn't have a tool to look at Stereo-seq data. It draws the bins of a tissue section and colors them by gene expression, so I could check where genes are expressed without making plots one by one.
 
-Python 3 with `numpy`, `pandas`, `matplotlib`, `tksheet` and `openpyxl` (for Excel input).
+## Install / run
 
 ```
 pip install numpy pandas matplotlib tksheet openpyxl
-```
-
-## Usage
-
-```
 python run_viewer.py
 ```
 
-On start-up the viewer asks for two files:
+When it starts, it asks for two files:
 
-1. **Bin position table** (CSV or Excel): one row per bin with a `CID` column and coordinates in `x`/`y` (or `bin_x`/`bin_y`).
-2. **Expression table** (CSV): long format with `CID`, `gene_name` and `exp_value` columns.
+1. bin position table (csv or xlsx): `CID`, `x`/`y` (or `bin_x`/`bin_y`)
+2. expression table (csv, long format): `CID`, `gene_name`, `exp_value`
 
-The first column of each file is read as the index.
+## Menus
 
-## Features
-
-- **Viewer → Full map viewer**: the whole tissue section
-- **Viewer → Expression viewer**: layer expression of selected genes over the background, with per-layer colour map, point size, transparency, offset and value range
-- **File → View table**: inspect loaded tables, add more CSV tables with `+`, and right-click a table to use it as the position or expression table
-- Mouse-wheel zoom on the main canvas
+- Viewer > Full map viewer: whole section
+- Viewer > Expression viewer: add genes as layers on the gray background. Each layer has its own colormap, point size, alpha, offset and value range. Bins can be filtered by expression condition (e.g. gene A > 0.5).
+- File > View table: check loaded tables, load more csv with `+`, right click to use a table as position / expression table
+- mouse wheel: zoom
